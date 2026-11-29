@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charlie and the Chocolate Factory - Interactive Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+<style>
+/* ========== WONKA THEME ========== */
+:root {
+  --desk-green: #2F4A39;
+  --cream: #FFFCF4;
+  --cream-dark: #F3ECDC;
+  --crimson: #C93A2C;
+  --golden: #E3A62C;
+  --golden-light: #F5D78E;
+  --golden-dark: #B8841E;
+  --meadow: #2F7A4E;
+  --ink: #1F1B16;
+  --ink-light: #4A4440;
+  --purple-soft: #6B4C8A;
+  --page-shadow: rgba(31, 27, 22, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --transition: 0.25s ease;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-body: 'Literata', Georgia, serif;
+  --font-ui: 'Rubik', system-ui, sans-serif;
+  --font-hebrew: 'Rubik', 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--desk-green);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor: pointer; font-family: var(--font-ui); }
+input, textarea { font-family: var(--font-ui); }
+textarea { resize: vertical; }
+
+/* ========== SCREENS ========== */
+.screen { display: none; min-height: 100dvh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ========== START SCREEN ========== */
+#screen-start {
+  background: radial-gradient(ellipse at 50% 0%, rgba(227,166,44,0.15) 0%, transparent 60%),
+    linear-gradient(170deg, #2F4A39 0%, #1a2e23 50%, #142019 100%);
+  align-items: center; justify-content: center; padding: 24px;
+}
+.start-wrapper { width: 100%; max-width: 440px; animation: fadeInUp 0.6s ease-out; }
+.golden-ticket-border {
+  background: linear-gradient(135deg, var(--golden), var(--golden-dark), var(--golden), var(--golden-light));
+  border-radius: var(--radius-lg); padding: 4px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 2px 8px rgba(227,166,44,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.start-content {
+  background: var(--cream); border-radius: calc(var(--radius-lg) - 3px);
+  padding: 40px 32px; text-align: center; position: relative; overflow: hidden;
+}
+.start-content::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E3A62C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.6; pointer-events: none;
+}
+.factory-silhouette {
+  width: 120px; height: 80px; margin: 0 auto 16px; background: var(--desk-green);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect x='10' y='30' width='20' height='50' rx='2'/%3E%3Crect x='15' y='10' width='10' height='20' rx='1'/%3E%3Crect x='35' y='20' width='50' height='60' rx='3'/%3E%3Crect x='45' y='5' width='8' height='15' rx='1'/%3E%3Crect x='60' y='0' width='6' height='20' rx='1'/%3E%3Crect x='75' y='8' width='5' height='12' rx='1'/%3E%3Crect x='90' y='35' width='20' height='45' rx='2'/%3E%3Crect x='95' y='18' width='10' height='17' rx='1'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect x='10' y='30' width='20' height='50' rx='2'/%3E%3Crect x='15' y='10' width='10' height='20' rx='1'/%3E%3Crect x='35' y='20' width='50' height='60' rx='3'/%3E%3Crect x='45' y='5' width='8' height='15' rx='1'/%3E%3Crect x='60' y='0' width='6' height='20' rx='1'/%3E%3Crect x='75' y='8' width='5' height='12' rx='1'/%3E%3Crect x='90' y='35' width='20' height='45' rx='2'/%3E%3Crect x='95' y='18' width='10' height='17' rx='1'/%3E%3C/svg%3E");
+  mask-size: contain; -webkit-mask-size: contain; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+}
+.book-title {
+  font-family: var(--font-display); font-size: 2.8rem; line-height: 0.95;
+  color: var(--desk-green); text-transform: uppercase; letter-spacing: -0.5px;
+  margin-bottom: 4px; position: relative; z-index: 1;
+}
+.book-title .amp {
+  font-family: var(--font-body); font-style: italic; font-size: 1.1rem;
+  text-transform: lowercase; letter-spacing: 2px; color: var(--golden-dark); display: block; margin: 4px 0;
+}
+.author-name {
+  font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink-light);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; position: relative; z-index: 1;
+}
+.subtitle {
+  font-family: var(--font-body); font-style: italic; font-size: 0.9rem;
+  color: var(--crimson); margin-bottom: 28px; position: relative; z-index: 1;
+}
+.start-form { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.start-form input {
+  padding: 14px 18px; border: 2px solid var(--cream-dark); border-radius: var(--radius-sm);
+  font-size: 1rem; background: white; transition: border-color var(--transition);
+}
+.start-form input:focus { outline: none; border-color: var(--golden); }
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px; border: none; border-radius: var(--radius-sm);
+  font-size: 1rem; font-weight: 600; transition: all var(--transition);
+}
+.btn-golden {
+  background: linear-gradient(135deg, var(--golden), var(--golden-dark)); color: white;
+  box-shadow: 0 4px 12px rgba(227,166,44,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-golden:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(227,166,44,0.4); }
+.btn-golden:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-outline { background: transparent; color: var(--desk-green); border: 2px solid var(--desk-green); }
+.btn-outline:hover { background: var(--desk-green); color: white; }
+.btn-sm { padding: 8px 16px; font-size: 0.875rem; }
+.btn-link {
+  background: none; border: none; font-size: 0.85rem; padding: 8px;
+  text-decoration: underline; text-underline-offset: 3px; position: relative; z-index: 1; margin-top: 12px;
+}
+#screen-start .btn-link { color: var(--ink-light); }
+.btn-icon-only {
+  background: none; border: none; color: inherit; padding: 8px;
+  border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.btn-icon-only:hover { background: rgba(0,0,0,0.08); }
+
+/* ========== HEADERS ========== */
+.app-header, .reader-header {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  background: var(--desk-green); color: white; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.header-title { flex: 1; font-family: var(--font-ui); font-size: 1.1rem; font-weight: 600; }
+.reader-controls { display: flex; gap: 4px; }
+.progress-badge {
+  background: var(--golden); color: var(--ink); padding: 4px 10px;
+  border-radius: 20px; font-size: 0.8rem; font-weight: 600; font-family: var(--font-ui);
+}
+
+/* ========== CHAPTERS GRID ========== */
+#screen-chapters { background: var(--cream); }
+.chapters-welcome {
+  text-align: center; padding: 16px 16px 0; font-family: var(--font-ui);
+  font-size: 0.95rem; color: var(--ink-light);
+}
+.chapters-welcome strong { color: var(--ink); }
+.chapters-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; padding: 20px 16px; max-width: 900px; margin: 0 auto;
+}
+.chapter-card {
+  background: white; border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 2px 8px var(--page-shadow); border-left: 4px solid var(--golden);
+  transition: all var(--transition); cursor: pointer; position: relative;
+}
+.chapter-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--page-shadow); }
+.chapter-card.done { border-left-color: var(--meadow); }
+.chapter-card .ch-num {
+  font-family: var(--font-display); font-size: 0.75rem; color: var(--golden-dark);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.chapter-card .ch-title {
+  font-family: var(--font-ui); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin: 4px 0 8px;
+}
+.chapter-card .ch-progress { font-size: 0.8rem; color: var(--ink-light); }
+.chapter-card .ch-badge { position: absolute; top: 12px; right: 12px; font-size: 1.2rem; }
+.chapters-footer {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  padding: 8px 16px 24px; max-width: 900px; margin: 0 auto;
+}
+
+/* ========== READER ========== */
+#screen-reader { background: var(--cream-dark); }
+.reader-body {
+  flex: 1; display: flex; flex-direction: column; align-items: center; padding: 20px 16px; gap: 16px;
+}
+.book-page {
+  background: var(--cream); border-radius: var(--radius); padding: 32px 28px;
+  max-width: 680px; width: 100%; min-height: 400px;
+  box-shadow: 0 2px 8px var(--page-shadow), 4px 0 6px -2px rgba(0,0,0,0.06);
+  position: relative; line-height: 1.72; font-size: 1.05rem;
+}
+.book-page::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 30px; height: 100%;
+  background: linear-gradient(to left, rgba(0,0,0,0.03), transparent);
+  border-radius: 0 var(--radius) var(--radius) 0; pointer-events: none;
+}
+.page-text { position: relative; z-index: 1; }
+.page-text p { margin-bottom: 1em; }
+.page-text .word {
+  cursor: pointer; border-radius: 3px; padding: 1px 2px; margin: 0 -2px;
+  transition: background var(--transition);
+}
+.page-text .word:hover { background: rgba(227,166,44,0.15); }
+.page-nav {
+  display: flex; align-items: center; gap: 16px; max-width: 680px; width: 100%;
+}
+.page-indicator {
+  flex: 1; text-align: center; font-family: var(--font-ui); font-size: 0.85rem; color: var(--ink-light);
+}
+
+/* ========== TRANSLATE POPUP ========== */
+.translate-popup {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: white; border-radius: var(--radius); padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2); z-index: 200; min-width: 200px;
+  text-align: center; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+}
+.translate-popup.visible { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.translate-word { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; color: var(--desk-green); margin-bottom: 4px; }
+.translate-hebrew { font-family: var(--font-hebrew); font-size: 1.3rem; color: var(--crimson); direction: rtl; }
+.translate-phonetic { font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-light); margin-top: 2px; }
+.translate-close {
+  position: absolute; top: 4px; right: 8px; background: none; border: none;
+  font-size: 1.3rem; color: var(--ink-light); cursor: pointer;
+}
+.btn-add-word {
+  margin-top: 10px; font-size: 0.75rem; padding: 4px 10px;
+  background: var(--meadow); color: white; border: none; border-radius: 4px; cursor: pointer;
+}
+
+/* ========== QUIZ ========== */
+#screen-quiz { background: var(--cream); }
+.quiz-body { padding: 20px 16px; max-width: 680px; margin: 0 auto; width: 100%; }
+.quiz-card {
+  background: white; border-radius: var(--radius); padding: 24px;
+  margin-bottom: 20px; box-shadow: 0 2px 8px var(--page-shadow);
+}
+.quiz-card .q-type {
+  font-family: var(--font-ui); font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 1.5px; color: white; padding: 3px 10px;
+  border-radius: 20px; display: inline-block; margin-bottom: 10px;
+}
+.q-type.lots { background: var(--meadow); }
+.q-type.hots { background: var(--crimson); }
+.quiz-card .q-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
+.q-options { display: flex; flex-direction: column; gap: 8px; }
+.q-option {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px;
+  border: 2px solid var(--cream-dark); border-radius: var(--radius-sm);
+  cursor: pointer; transition: all var(--transition); font-size: 0.95rem; line-height: 1.5;
+}
+.q-option:hover { border-color: var(--golden); background: rgba(227,166,44,0.05); }
+.q-option.selected { border-color: var(--golden); background: rgba(227,166,44,0.1); }
+.q-option.correct { border-color: var(--meadow); background: rgba(47,122,78,0.1); cursor: default; }
+.q-option.incorrect { border-color: var(--crimson); background: rgba(201,58,44,0.08); cursor: default; }
+.q-option-letter {
+  font-family: var(--font-ui); font-weight: 600; min-width: 24px; height: 24px;
+  border-radius: 50%; background: var(--cream-dark); display: flex; align-items: center;
+  justify-content: center; font-size: 0.8rem; flex-shrink: 0;
+}
+.q-open-answer {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm); font-size: 0.95rem; line-height: 1.6; min-height: 100px;
+}
+.q-open-answer:focus { outline: none; border-color: var(--golden); }
+.q-guidance { font-size: 0.8rem; color: var(--ink-light); margin-top: 8px; font-style: italic; }
+.quiz-actions { display: flex; gap: 12px; justify-content: center; padding: 20px 0; }
+
+/* ========== BOOK REPORT ========== */
+#screen-report { background: var(--cream); }
+.report-body { padding: 20px 16px; max-width: 680px; margin: 0 auto; width: 100%; }
+.report-section {
+  background: white; border-radius: var(--radius); padding: 20px;
+  margin-bottom: 16px; box-shadow: 0 2px 6px var(--page-shadow);
+}
+.report-section h3 {
+  font-family: var(--font-display); font-size: 1rem; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--desk-green); margin-bottom: 8px;
+}
+.report-section label { display: block; font-size: 0.85rem; color: var(--ink-light); margin-bottom: 8px; }
+.report-section textarea {
+  width: 100%; padding: 12px; border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm); font-size: 0.95rem; line-height: 1.6;
+}
+.report-section textarea:focus { outline: none; border-color: var(--golden); }
+.report-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; padding: 20px 0; }
+.wordbank-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.wordbank-chip {
+  background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 20px;
+  padding: 6px 14px; font-size: 0.85rem; font-family: var(--font-ui);
+}
+.wordbank-chip .wb-he { font-family: var(--font-hebrew); color: var(--crimson); direction: rtl; }
+
+/* ========== TEACHER ========== */
+#screen-teacher { background: var(--cream); }
+.teacher-body { padding: 20px 16px; max-width: 900px; margin: 0 auto; width: 100%; }
+.teacher-login-form { text-align: center; padding: 40px 20px; }
+.teacher-login-form h3 { font-family: var(--font-ui); margin-bottom: 16px; }
+.teacher-login-form input {
+  padding: 12px 16px; border: 2px solid var(--cream-dark); border-radius: var(--radius-sm);
+  font-size: 1rem; width: 100%; max-width: 300px; margin: 0 auto 12px; display: block;
+}
+.teacher-login-form input:focus { outline: none; border-color: var(--golden); }
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; margin-bottom: 24px;
+}
+.stat-card {
+  background: white; border-radius: var(--radius); padding: 16px;
+  text-align: center; box-shadow: 0 2px 6px var(--page-shadow);
+}
+.stat-card .stat-num { font-family: var(--font-display); font-size: 2rem; color: var(--desk-green); }
+.stat-card .stat-label {
+  font-family: var(--font-ui); font-size: 0.75rem; color: var(--ink-light);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.student-list { display: flex; flex-direction: column; gap: 12px; }
+.student-row {
+  background: white; border-radius: var(--radius); padding: 16px 20px;
+  box-shadow: 0 2px 6px var(--page-shadow); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.student-row .s-name { font-family: var(--font-ui); font-weight: 600; min-width: 120px; }
+.student-row .s-class { font-family: var(--font-ui); font-size: 0.85rem; color: var(--ink-light); }
+.student-row .s-progress { flex: 1; min-width: 100px; }
+.progress-bar { height: 8px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--meadow), var(--golden)); border-radius: 4px; transition: width 0.4s ease; }
+.student-row .s-score { font-family: var(--font-ui); font-weight: 600; color: var(--meadow); }
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: white; padding: 12px 24px; border-radius: var(--radius-sm);
+  font-family: var(--font-ui); font-size: 0.9rem; z-index: 999;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3); opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.toast.show { opacity: 1; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  .book-title { font-size: 2.2rem; }
+  .start-content { padding: 28px 20px; }
+  .book-page { padding: 24px 20px; font-size: 1rem; }
+  .chapters-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== START SCREEN ==================== -->
+<section id="screen-start" class="screen active">
+  <div class="start-wrapper">
+    <div class="golden-ticket-border">
+      <div class="start-content">
+        <div class="factory-silhouette"></div>
+        <h1 class="book-title">Charlie<br><span class="amp">&amp; the</span><br>Chocolate Factory</h1>
+        <p class="author-name">Roald Dahl</p>
+        <p class="subtitle">Interactive Reading Companion</p>
+        <div class="start-form">
+          <input type="text" id="student-name" placeholder="Your name" autocomplete="off">
+          <input type="text" id="student-class" placeholder="Class (e.g. 11-A)" autocomplete="off">
+          <button id="btn-start" class="btn btn-golden" disabled>Enter the Factory</button>
+        </div>
+        <button id="btn-goto-teacher" class="btn-link">Teacher Dashboard</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CHAPTERS SCREEN ==================== -->
+<section id="screen-chapters" class="screen">
+  <header class="app-header">
+    <h2 class="header-title">Chapters</h2>
+    <div class="progress-badge" id="overall-progress">0%</div>
+  </header>
+  <p class="chapters-welcome">Welcome, <strong id="student-display-name">Student</strong></p>
+  <div class="chapters-grid" id="chapters-grid"></div>
+  <div class="chapters-footer">
+    <button id="btn-open-report" class="btn btn-outline btn-sm">Book Report</button>
+    <button id="btn-open-teacher" class="btn btn-outline btn-sm">Teacher Dashboard</button>
+  </div>
+</section>
+
+<!-- ==================== READER SCREEN ==================== -->
+<section id="screen-reader" class="screen">
+  <header class="reader-header">
+    <button id="btn-reader-back" class="btn-icon-only" aria-label="Back to chapters">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <h2 class="header-title" id="reader-chapter-title">Chapter 1</h2>
+    <div class="reader-controls">
+      <button id="btn-tts" class="btn-icon-only" aria-label="Read aloud" title="Read Aloud">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="reader-body">
+    <div class="book-page"><div class="page-text" id="page-text"></div></div>
+    <div class="page-nav">
+      <button id="btn-prev-page" class="btn btn-sm btn-outline" disabled>Previous</button>
+      <span id="page-indicator" class="page-indicator">1 / 1</span>
+      <button id="btn-next-page" class="btn btn-sm btn-golden">Next</button>
+    </div>
+  </div>
+  <div id="translate-popup" class="translate-popup">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="translate-word" id="translate-word"></div>
+      <button id="btn-speak-word" class="btn-icon-only" aria-label="Listen" style="width:28px;height:28px;padding:0;color:var(--desk-green);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z"/></svg>
+      </button>
+    </div>
+    <div class="translate-hebrew" id="translate-hebrew"></div>
+    <div class="translate-phonetic" id="translate-phonetic"></div>
+    <button class="translate-close" id="translate-close">&times;</button>
+    <button class="btn-add-word" id="btn-add-wordbank">+ Word Bank</button>
+  </div>
+</section>
+
+<!-- ==================== QUIZ SCREEN ==================== -->
+<section id="screen-quiz" class="screen">
+  <header class="app-header">
+    <button id="btn-quiz-back" class="btn-icon-only" aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <h2 class="header-title" id="quiz-chapter-title">Questions</h2>
+    <div class="progress-badge" id="quiz-progress">0/4</div>
+  </header>
+  <div class="quiz-body" id="quiz-body"></div>
+  <div class="quiz-actions">
+    <button id="btn-submit-quiz" class="btn btn-golden">Submit Answers</button>
+  </div>
+</section>
+
+<!-- ==================== BOOK REPORT SCREEN ==================== -->
+<section id="screen-report" class="screen">
+  <header class="app-header">
+    <button id="btn-report-back" class="btn-icon-only" aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <h2 class="header-title">Book Report</h2>
+  </header>
+  <div class="report-body">
+    <div class="report-section"><h3>Setting</h3><label>Where and when does the story take place?</label><textarea id="report-setting" rows="3" placeholder="Describe the setting..."></textarea></div>
+    <div class="report-section"><h3>Main Characters</h3><label>Describe the main characters and their traits.</label><textarea id="report-characters" rows="4" placeholder="List and describe the main characters..."></textarea></div>
+    <div class="report-section"><h3>Plot Summary</h3><label>Summarize the main events of the story.</label><textarea id="report-plot" rows="5" placeholder="What happens in the story?"></textarea></div>
+    <div class="report-section"><h3>Themes &amp; Motifs</h3><label>What are the main themes and recurring ideas?</label><textarea id="report-themes" rows="3" placeholder="Identify key themes..."></textarea></div>
+    <div class="report-section"><h3>The Dilemma</h3><label>What is the central conflict or dilemma?</label><textarea id="report-dilemma" rows="3" placeholder="Describe the main dilemma..."></textarea></div>
+    <div class="report-section"><h3>Message</h3><label>What message does the author want to convey?</label><textarea id="report-message" rows="3" placeholder="What is the author's message?"></textarea></div>
+    <div class="report-section"><h3>Personal Reflection</h3><label>What did you think of the book? What did you learn?</label><textarea id="report-reflection" rows="4" placeholder="Share your personal thoughts..."></textarea></div>
+    <div class="report-section"><h3>Word Bank</h3><div id="wordbank-display" class="wordbank-grid"></div></div>
+    <div class="report-actions">
+      <button id="btn-export-report" class="btn btn-golden">Export Report</button>
+      <button id="btn-report-back2" class="btn btn-outline">Back to Chapters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TEACHER DASHBOARD ==================== -->
+<section id="screen-teacher" class="screen">
+  <header class="app-header">
+    <button id="btn-teacher-back" class="btn-icon-only" aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <h2 class="header-title">Teacher Dashboard</h2>
+  </header>
+  <div class="teacher-body">
+    <div id="teacher-login-form" class="teacher-login-form">
+      <h3>Enter Teacher Access Key</h3>
+      <input type="password" id="teacher-key" placeholder="Access key">
+      <button id="btn-teacher-auth" class="btn btn-golden">Login</button>
+    </div>
+    <div id="teacher-dashboard" class="hidden">
+      <div class="stats-row" id="stats-row"></div>
+      <h3 style="font-family:var(--font-ui);margin-bottom:12px;">Student Progress</h3>
+      <div class="student-list" id="student-list"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<!-- ==================== DATA (embedded) ==================== -->
+<script>
+/* Chapter summaries are original educational summaries for classroom use. */
+const CHAPTERS=[{id:1,title:"Here Comes Charlie",pages:["Charlie Bucket lives with his parents and four grandparents in a tiny wooden house on the edge of a great town. The family is extremely poor. They never have enough to eat. The four old grandparents share the one bed in the house, two at each end. Charlie’s father works in a toothpaste factory, screwing on the caps, but it barely pays for bread and cabbage soup.\n\nEvery day on his way to school, Charlie passes the enormous chocolate factory owned by Mr. Willy Wonka. The smell of melting chocolate fills the air and makes Charlie desperately hungry. He loves chocolate more than anything, but he only gets one small bar each year, on his birthday. He makes it last more than a month, taking tiny nibbles to savor every bit.","Grandpa Joe, the oldest of the four grandparents, tells Charlie wonderful stories about the great Willy Wonka. He explains that Wonka’s factory is the largest and most famous chocolate factory in the entire world. Wonka makes the most fantastic and marvelous chocolates anyone has ever seen or tasted.\n\nCharlie listens with wide eyes as Grandpa Joe describes how Wonka once made chocolate birds that could fly, and ice cream that stayed cold for hours in the sun. The old man’s eyes sparkle as he recalls these wonders. Charlie wishes more than anything that he could see inside those mysterious factory walls."]},{id:2,title:"Mr. Willy Wonka’s Factory",pages:["Grandpa Joe continues his stories about the factory. He tells Charlie how Wonka had to close his factory years ago because spies from other chocolate makers, like Mr. Fickelgruber and Mr. Prodnose, sent workers to steal his secret recipes. Wonka was heartbroken and sent everyone home, locking the giant iron gates.\n\nBut then something amazing happened. One day, the factory started running again. Smoke poured from the chimneys. Machines could be heard humming behind the walls. Yet nobody was ever seen going in or coming out. The gates remained locked. No workers arrived in the morning or left in the evening. It was the greatest mystery in the town.","Charlie asks who is working in the factory if no one goes in or out. Grandpa Joe shakes his head and says nobody knows. It is a complete mystery. But the chocolate keeps coming out, more delicious than ever before. Charlie lies in bed that night thinking about the factory and dreaming of what might be inside.\n\nThe winter grows colder. Charlie’s father loses his job at the toothpaste factory. The family becomes even poorer than before. Now they have almost nothing to eat. Charlie grows thinner and thinner. The cold wind blows through the cracks in the walls of their little house."]},{id:3,title:"The Golden Tickets",pages:["One evening, Grandpa Joe tells Charlie the most exciting news. Mr. Wonka has hidden five Golden Tickets inside five ordinary chocolate bars. The tickets could be anywhere in the world. The five lucky finders will be allowed to visit the factory and see all its secrets. And at the end of the tour, each winner will receive a lifetime supply of chocolate and sweets.\n\nThe entire world goes crazy. Everyone starts buying chocolate bars, ripping them open, looking for the Golden Tickets. Rich people buy thousands of bars at once. Children beg their parents to buy more and more chocolate.","The first Golden Ticket is found by Augustus Gloop, an enormously fat boy from Germany whose hobby is eating. He can barely speak through his mouthfuls of chocolate as he holds up the golden ticket for the cameras.\n\nThe second ticket is found by Veruca Salt, a spoiled girl from England whose father owns a peanut factory. He bought half a million chocolate bars and had his factory workers unwrap every one until they found it.\n\nCharlie can only watch the news and dream. His birthday chocolate bar is coming soon. Perhaps, just perhaps, it will contain the third Golden Ticket."]},{id:4,title:"More Golden Tickets Found",pages:["Charlie’s birthday arrives. The whole family watches as he carefully unwraps his one precious chocolate bar. He peels back the wrapper slowly, hoping, praying for a flash of gold. But there is no Golden Ticket inside. Just chocolate. The family tries to hide their disappointment, but Charlie can see it on their faces.\n\nMeanwhile, the third Golden Ticket is found by Violet Beauregarde, a girl from America who chews gum all day long. She is terribly proud of her piece of gum that she has been chewing for three months straight. She only stopped chewing it to eat meals, sticking it behind her ear in between.","The fourth ticket is found by Mike Teavee, a boy who is obsessed with television. He sits in front of the TV all day watching violent shows and barely looks up when reporters come to interview him about his Golden Ticket.\n\nOnly one ticket remains. Charlie has given up hope. His family is starving. The grandparents lie still in their bed, too weak and cold and hungry to move. Then one day, walking home from school, Charlie spots a coin half-buried in the snow. He picks it up and runs to the nearest shop. He buys a chocolate bar and tears it open."]},{id:5,title:"Charlie Finds the Last Golden Ticket",pages:["Charlie bites into the chocolate and then stops. Something gold catches his eye beneath the wrapper. His heart nearly stops. He pulls back the paper with trembling fingers and there it is: the fifth and last Golden Ticket, shining bright as the sun.\n\nPeople in the shop crowd around him, reaching out to grab it, offering him money. A man offers fifty dollars, then two hundred, then five hundred. Charlie runs. He runs all the way home clutching the ticket against his chest.","Grandpa Joe leaps out of bed when he sees the ticket. He dances around the room like a young man. It is decided that he will go with Charlie to the factory. The visit is tomorrow.\n\nThat night, none of them can sleep. Charlie lies awake thinking about all the wonderful things he might see. Grandpa Joe is so excited he cannot stop talking about it. Outside, the whole town buzzes with the news. Tomorrow, the five children will enter the most mysterious factory in the world."]},{id:6,title:"Inside the Factory",pages:["The great day arrives. Charlie and Grandpa Joe join the other four winners and their parents outside the factory gates. Mr. Wonka himself comes out to greet them. He is a small, quick man with a pointed beard and bright, mischievous eyes. He wears a top hat and a plum-colored velvet coat.\n\nWonka leads them inside, and what they see takes their breath away. The main hall is an enormous room with a chocolate river flowing through it, a great chocolate waterfall, and meadows of sugar grass. Pipes suck up the chocolate from the river to other parts of the factory. Everything is edible.","They meet the Oompa-Loompas, the tiny workers who run the factory. Wonka rescued them from their dangerous homeland where they were constantly being eaten by terrible creatures. He brought them to the factory and gave them all the cacao beans they could eat, which is their favorite food.\n\nThe Oompa-Loompas sing and dance as they work. They are very loyal to Mr. Wonka. This explains the great mystery: why no one is ever seen entering or leaving the factory. The workers live inside.\n\nAugustus Gloop leans over the chocolate river to drink from it and falls in. He gets sucked up into one of the great pipes."]},{id:7,title:"The Inventing Room and More",pages:["The tour continues. Wonka leads the remaining group to the Inventing Room, where he creates his most secret and marvelous new candies. Among the inventions is Everlasting Gobstoppers, candy that never gets smaller no matter how long you suck it. There is also hair toffee that makes hair grow on your head, and a chewing gum that tastes like an entire three-course meal.\n\nViolet Beauregarde grabs the experimental meal-gum despite Wonka’s warnings and starts chewing. She tastes tomato soup, roast beef, and then blueberry pie. But the blueberry pie part is not ready yet. Violet turns blue and swells up like a giant blueberry. The Oompa-Loompas roll her away to be squeezed.","The group moves on to the Nut Room, where trained squirrels sit on stools cracking walnuts. They are specially trained to tell good nuts from bad ones by tapping each nut to see if it is hollow inside.\n\nVeruca Salt sees the squirrels and demands that her father buy her one. When Wonka refuses to sell, she marches into the room to grab one herself. The squirrels pounce on her, tap her head, decide she is a “bad nut,” and push her down the garbage chute. Her parents fall in after her trying to save her.\n\nThe Oompa-Loompas sing a song about spoiled children as the Salts disappear."]},{id:8,title:"The Great Glass Elevator",pages:["Only Charlie and Mike Teavee remain. Wonka takes them in the Great Glass Elevator, which can go in any direction: up, down, sideways, and slantways. The elevator zooms through the factory, and they catch glimpses of the most amazing rooms.\n\nThey arrive at the Television Chocolate room, where Wonka has invented a way to send real chocolate through the television. He sends a giant bar of chocolate through the air by television signals, and it appears on screen, ready to be taken out and eaten.","Mike Teavee, who is obsessed with television, decides he wants to be sent by television himself. Before anyone can stop him, he runs to the sending platform and pushes the button. He is transmitted through the air and comes out on the TV screen, shrunk to only a few inches tall.\n\nThe Oompa-Loompas sing about the dangers of watching too much television as Mike is carried away to be stretched back to his normal size. Now only Charlie is left. Mr. Wonka’s eyes twinkle. Something very special is about to happen."]},{id:9,title:"Charlie’s Prize",pages:["Mr. Wonka tells Charlie the most wonderful news. The whole thing was a test. Wonka is old and needs someone to take over the factory when he can no longer run it himself. He sent out the Golden Tickets to find a child: a good, sensible, loving child to whom he could tell all his most precious candy-making secrets.\n\nThe other four children were impossible. Augustus was greedy, Violet was obsessive, Veruca was spoiled, and Mike was destructive. Only Charlie proved himself worthy through his kindness, his honesty, and his good heart.","Wonka tells Charlie that the factory is now his. The Great Glass Elevator crashes through the roof and flies over the town. They fly to Charlie’s house and pick up the whole family: Mr. and Mrs. Bucket and all four grandparents, bed and all.\n\nThey fly everyone back to the factory, which will be their new home. Charlie can hardly believe it. He went from being the poorest boy in town to owning the most wonderful chocolate factory in the world. And the best part is that his whole family will be with him."]},{id:10,title:"Review and Reflection",pages:["Now that you have finished reading the story, it is time to look back at the whole book and think about its deeper meanings.\n\nConsider the journey that Charlie went through. He started as a boy with almost nothing: a loving but desperately poor family, a crumbling house, and barely enough food to survive. Yet throughout all his hardship, he remained kind, grateful, and good-natured. His character was tested not by difficult questions, but by difficult circumstances.\n\nEach of the other four children represents a common human weakness: greed (Augustus), obsession (Violet), entitlement (Veruca), and mindless consumption (Mike). Their fates in the factory are directly connected to their flaws.","Think about the themes of the book: poverty and wealth, good behavior versus bad, the power of imagination, and the importance of family. Dahl uses humor and fantasy to deliver serious messages about character and values.\n\nThe factory itself can be seen as a magical place where imagination has no limits, but where there are also rules and consequences. Only the child who respects the wonder of the place, rather than trying to grab everything for himself, is rewarded.\n\nAs you complete your book report, consider what message Dahl was trying to send to his young readers. What can we learn from Charlie’s story that applies to our own lives?"]}];
+
+const QUESTIONS=[{chapter:1,id:"q1",type:"mcq",level:"LOTS",text:"Where does Charlie Bucket live?",options:["In a large apartment in the city center","In a tiny wooden house on the edge of a great town","In a room above the chocolate factory","In a cottage in the countryside"],correct:1},{chapter:1,id:"q2",type:"mcq",level:"LOTS",text:"How often does Charlie get a chocolate bar?",options:["Every week","Every day after school","Once a year on his birthday","Every month"],correct:2},{chapter:1,id:"q3",type:"mcq",level:"LOTS",text:"Who tells Charlie stories about Willy Wonka?",options:["His mother","His teacher","His father","Grandpa Joe"],correct:3},{chapter:1,id:"q4",type:"open",level:"HOTS",text:"Why do you think Dahl chose to make Charlie’s family so extremely poor? How does Charlie’s poverty affect the way we feel about him as a character?",guidance:"Consider: contrast with other characters, reader sympathy, what poverty reveals about Charlie’s character."},{chapter:2,id:"q5",type:"mcq",level:"LOTS",text:"Why did Mr. Wonka close his factory?",options:["He went on a long vacation","The chocolate ran out","Spies were stealing his secret recipes","The government shut it down"],correct:2},{chapter:2,id:"q6",type:"mcq",level:"LOTS",text:"What is the great mystery about the factory?",options:["Nobody knows what kind of chocolate is made there","The factory keeps running but no workers are ever seen","The factory is haunted by ghosts","Mr. Wonka has disappeared completely"],correct:1},{chapter:2,id:"q7",type:"mcq",level:"LOTS",text:"What happens to Charlie’s father?",options:["He gets a promotion at work","He finds a Golden Ticket","He loses his job at the toothpaste factory","He starts working at Wonka’s factory"],correct:2},{chapter:2,id:"q8",type:"open",level:"HOTS",text:"The factory runs without anyone going in or out. What does this mystery add to the story? How does it make both Charlie and the reader feel?",guidance:"Consider: curiosity, anticipation, the power of imagination, Wonka as a magical figure."},{chapter:3,id:"q9",type:"mcq",level:"LOTS",text:"How many Golden Tickets did Mr. Wonka hide?",options:["Three","Five","Seven","Ten"],correct:1},{chapter:3,id:"q10",type:"mcq",level:"LOTS",text:"How did Veruca Salt’s father find her Golden Ticket?",options:["Veruca found it herself in a shop","He bought half a million bars and had workers unwrap them all","He bought it from another winner","He found it on the street"],correct:1},{chapter:3,id:"q11",type:"mcq",level:"LOTS",text:"What is Augustus Gloop’s main characteristic?",options:["He is very smart","He is extremely greedy and loves eating","He watches television all day","He is spoiled by his parents"],correct:1},{chapter:3,id:"q12",type:"open",level:"HOTS",text:"Compare how Augustus Gloop and Veruca Salt each got their Golden Tickets. What does this reveal about their characters and their families’ values?",guidance:"Consider: earned vs. bought, family attitudes toward wealth, what this foreshadows about their behavior."},{chapter:4,id:"q13",type:"mcq",level:"LOTS",text:"What happens when Charlie opens his birthday chocolate bar?",options:["He finds a Golden Ticket","The chocolate is spoiled","There is no Golden Ticket inside","He shares it with Grandpa Joe"],correct:2},{chapter:4,id:"q14",type:"mcq",level:"LOTS",text:"What is Violet Beauregarde’s obsession?",options:["Collecting dolls","Watching television","Chewing gum","Eating chocolate"],correct:2},{chapter:4,id:"q15",type:"mcq",level:"LOTS",text:"How does Charlie find money to buy another chocolate bar?",options:["Grandpa Joe gives him some savings","He earns it by doing chores","He finds a coin in the snow","His mother gives him her last coins"],correct:2},{chapter:4,id:"q16",type:"open",level:"HOTS",text:"Each Golden Ticket winner has a specific flaw or obsession. What do you think Dahl is trying to say about children and modern society through these characters?",guidance:"Consider: greed, materialism, bad habits, parenting. Think about whether these flaws still exist in today’s society."},{chapter:5,id:"q17",type:"mcq",level:"LOTS",text:"What do people in the shop do when they see Charlie’s Golden Ticket?",options:["They congratulate him calmly","They try to grab it and offer him money for it","They call the police","They don’t notice"],correct:1},{chapter:5,id:"q18",type:"mcq",level:"LOTS",text:"Who goes with Charlie to the factory?",options:["His mother","His father","Grandpa Joe","His whole family"],correct:2},{chapter:5,id:"q19",type:"mcq",level:"LOTS",text:"How does Grandpa Joe react when he sees the Golden Ticket?",options:["He cries quietly","He falls asleep from excitement","He leaps out of bed and dances around the room","He tells Charlie to sell it"],correct:2},{chapter:5,id:"q20",type:"open",level:"HOTS",text:"Charlie finds the ticket by chance (a coin in the snow). Do you think luck or character is more important in this story? Explain your answer.",guidance:"Consider: Is finding the ticket pure luck, or does Charlie deserve it? What role does fortune play vs. being a good person?"},{chapter:6,id:"q21",type:"mcq",level:"LOTS",text:"What is flowing through the factory’s main hall?",options:["Water","A chocolate river","Orange juice","Caramel"],correct:1},{chapter:6,id:"q22",type:"mcq",level:"LOTS",text:"Who are the Oompa-Loompas?",options:["Robots that Wonka built","Local townspeople who work secretly","Tiny people Wonka rescued from their dangerous homeland","Children who never grew up"],correct:2},{chapter:6,id:"q23",type:"mcq",level:"LOTS",text:"What happens to Augustus Gloop in the chocolate room?",options:["He eats too much and feels sick","He falls in the chocolate river and gets sucked into a pipe","He steals a recipe and is caught","He breaks a machine"],correct:1},{chapter:6,id:"q24",type:"open",level:"HOTS",text:"The Oompa-Loompas sing songs after each child’s misfortune. What purpose do these songs serve in the story? Are they meant to be cruel, educational, or something else?",guidance:"Think about: moral lessons, entertainment, the role of a chorus in storytelling, Dahl’s use of humor."},{chapter:7,id:"q25",type:"mcq",level:"LOTS",text:"What happens to Violet Beauregarde in the Inventing Room?",options:["She invents a new candy","She turns into a giant blueberry","She gets stuck in a machine","She melts from the heat"],correct:1},{chapter:7,id:"q26",type:"mcq",level:"LOTS",text:"Why do the squirrels push Veruca Salt down the garbage chute?",options:["She tried to steal the nuts","They tapped her head and decided she was a ‘bad nut’","She scared them by screaming","Wonka told them to do it"],correct:1},{chapter:7,id:"q27",type:"mcq",level:"LOTS",text:"What does Veruca Salt demand from her father in the Nut Room?",options:["A box of nuts","A trained squirrel","A new chocolate bar","To leave the factory"],correct:1},{chapter:7,id:"q28",type:"open",level:"HOTS",text:"Both Violet and Veruca are punished for ignoring rules and grabbing things they were told not to take. What is the difference between their flaws, and what lesson does each punishment teach?",guidance:"Compare: obsession/competitiveness (Violet) vs. entitlement/spoiling (Veruca). Think about parenting and consequences."},{chapter:8,id:"q29",type:"mcq",level:"LOTS",text:"What is special about the Great Glass Elevator?",options:["It is made of chocolate","It can travel in any direction, not just up and down","It plays music","It is invisible"],correct:1},{chapter:8,id:"q30",type:"mcq",level:"LOTS",text:"What does Mike Teavee do in the Television Chocolate room?",options:["He eats all the chocolate on screen","He breaks the television","He sends himself through the TV and gets shrunk","He changes the channel"],correct:2},{chapter:8,id:"q31",type:"mcq",level:"LOTS",text:"How many children are left after Mike Teavee’s incident?",options:["None","Only Charlie","Charlie and Veruca","Three"],correct:1},{chapter:8,id:"q32",type:"open",level:"HOTS",text:"Mike Teavee is obsessed with television and technology. Written in 1964, do you think Dahl’s warning about screen time is even more relevant today? Explain your reasoning.",guidance:"Connect the book to modern life: smartphones, social media, gaming. Has the problem gotten better or worse?"},{chapter:9,id:"q33",type:"mcq",level:"LOTS",text:"Why did Wonka send out the Golden Tickets?",options:["To advertise his chocolate","To find a good child to inherit the factory","To punish naughty children","To make money from the publicity"],correct:1},{chapter:9,id:"q34",type:"mcq",level:"LOTS",text:"What does Wonka give to Charlie at the end?",options:["A lifetime supply of chocolate","A million dollars","The entire chocolate factory","A job as a worker"],correct:2},{chapter:9,id:"q35",type:"mcq",level:"LOTS",text:"What happens to Charlie’s family at the end of the story?",options:["They stay in their old house","They move to a different country","They all move into the chocolate factory","Only Charlie lives in the factory"],correct:2},{chapter:9,id:"q36",type:"open",level:"HOTS",text:"Wonka says the tour was a test. Was it fair that Charlie won simply by being ‘good’ while the others lost because of their flaws? Is goodness something you are born with, or something you choose?",guidance:"Think about: nature vs. nurture, the role of parenting, whether the other children had a real chance."},{chapter:10,id:"q37",type:"mcq",level:"LOTS",text:"Which of the following is NOT a theme in the book?",options:["The importance of family","Good character vs. bad behavior","The danger of revenge","Imagination and wonder"],correct:2},{chapter:10,id:"q38",type:"mcq",level:"LOTS",text:"What do all four ‘bad’ children have in common?",options:["They are all from the same country","They all have flaws related to excess or bad habits","They are all older than Charlie","They all dislike chocolate"],correct:1},{chapter:10,id:"q39",type:"mcq",level:"LOTS",text:"The factory can best be described as a symbol of:",options:["Danger and punishment","Money and greed","Imagination, creativity, and wonder","Hard work and discipline"],correct:2},{chapter:10,id:"q40",type:"open",level:"HOTS",text:"Imagine Dahl wrote this book today. What modern ‘bad habits’ might the four children represent instead? Create one new character with a modern flaw and describe what would happen to them in Wonka’s factory.",guidance:"Be creative! Think about social media addiction, cyberbullying, influencer culture, gaming addiction, etc."}];
+
+const DICTIONARY={"factory":{he:"מפעל",phonetic:"mif'al"},"chocolate":{he:"שוקולד",phonetic:"shokolad"},"poor":{he:"עני",phonetic:"ani"},"hungry":{he:"רעב",phonetic:"ra'ev"},"grandparents":{he:"סבא וסבתא",phonetic:"saba ve'savta"},"tiny":{he:"זעיר",phonetic:"za'ir"},"enormous":{he:"עצום",phonetic:"atzum"},"mysterious":{he:"מסתורי",phonetic:"mistori"},"secret":{he:"סוד",phonetic:"sod"},"recipe":{he:"מתכון",phonetic:"matkon"},"wrapper":{he:"עטיפה",phonetic:"atifa"},"ticket":{he:"כרטיס",phonetic:"kartis"},"golden":{he:"מוזהב",phonetic:"muzhav"},"spoiled":{he:"מפונק",phonetic:"mefunak"},"greedy":{he:"חמדני",phonetic:"khamdani"},"obsessed":{he:"אובססיבי",phonetic:"obsesivi"},"naughty":{he:"שובב",phonetic:"shovav"},"invention":{he:"המצאה",phonetic:"hamtza'a"},"marvelous":{he:"נפלא",phonetic:"nifla"},"wonderful":{he:"נהדר",phonetic:"nehedar"},"adventure":{he:"הרפתקה",phonetic:"harpatka'a"},"imagination":{he:"דמיון",phonetic:"dimyon"},"poverty":{he:"עוני",phonetic:"oni"},"wealth":{he:"עושר",phonetic:"osher"},"character":{he:"אופי",phonetic:"ofi"},"behavior":{he:"התנהגות",phonetic:"hitnahagut"},"punishment":{he:"עונש",phonetic:"onesh"},"reward":{he:"פרס",phonetic:"pras"},"dream":{he:"חלום",phonetic:"khalom"},"courage":{he:"אומץ",phonetic:"ometz"},"kindness":{he:"חסד",phonetic:"khesed"},"family":{he:"משפחה",phonetic:"mishpakha"},"river":{he:"נהר",phonetic:"nahar"},"waterfall":{he:"מפל",phonetic:"mapal"},"elevator":{he:"מעלית",phonetic:"ma'alit"},"television":{he:"טלוויזיה",phonetic:"televizia"},"squirrel":{he:"סנאי",phonetic:"sna'i"},"blueberry":{he:"אוכמניה",phonetic:"ukhmanit"},"chewing":{he:"לעיסה",phonetic:"le'isa"},"inherit":{he:"לרשת",phonetic:"lareshet"},"deserve":{he:"להיות ראוי",phonetic:"lihyot ra'ui"},"honest":{he:"ישר",phonetic:"yashar"},"humble":{he:"צנוע",phonetic:"tzanu'a"},"greed":{he:"חמדנות",phonetic:"khamdanut"},"entitlement":{he:"זכאות",phonetic:"zakha'ut"},"consequences":{he:"השלכות",phonetic:"hashlakhot"},"values":{he:"ערכים",phonetic:"arakhim"},"theme":{he:"נושא",phonetic:"nos'e"},"dilemma":{he:"דילמה",phonetic:"dilema"},"message":{he:"מסר",phonetic:"meser"},"conflict":{he:"עימות",phonetic:"imut"},"symbol":{he:"סמל",phonetic:"semel"},"foreshadow":{he:"רמיזה",phonetic:"remiza"},"setting":{he:"רקע",phonetic:"reka"},"plot":{he:"עלילה",phonetic:"alila"},"protagonist":{he:"גיבור ראשי",phonetic:"gibor rashi"},"antagonist":{he:"יריב",phonetic:"yariv"},"narrator":{he:"מספר",phonetic:"mesaper"},"moral":{he:"מוסר השכל",phonetic:"musar haskel"},"dangerous":{he:"מסוכן",phonetic:"mesukan"},"rescued":{he:"הציל",phonetic:"hitzil"},"loyal":{he:"נאמן",phonetic:"ne'eman"},"excitement":{he:"התרגשות",phonetic:"hitragshut"},"trembling":{he:"רועד",phonetic:"ro'ed"},"desperate":{he:"נואש",phonetic:"no'ash"},"swollen":{he:"נפוח",phonetic:"nafu'akh"},"garbage":{he:"זבל",phonetic:"zevel"},"hollow":{he:"חלול",phonetic:"khalul"},"cap":{he:"פקק",phonetic:"pakak"},"cabbage":{he:"כרוב",phonetic:"kruv"},"precious":{he:"יקר",phonetic:"yakar"},"lifetime":{he:"כל החיים",phonetic:"kol hakhayim"},"mischievous":{he:"שובבי",phonetic:"shovavi"},"edible":{he:"אכיל",phonetic:"akhil"},"velvet":{he:"קטיפה",phonetic:"ktifa"},"meadow":{he:"אחו",phonetic:"akhu"},"shrunk":{he:"התכווץ",phonetic:"hitkavotz"},"stretched":{he:"נמתח",phonetic:"nimtakh"},"worthy":{he:"ראוי",phonetic:"ra'ui"}};
+
+const TEACHER_KEY="28061987";
+</script>
+
+<!-- ==================== APP LOGIC ==================== -->
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- State ---------- */
+  var STORAGE_KEY = "charlie-reader-v2";
+  var state = loadState();
+
+  function defaultState() {
+    return {
+      studentName: "", studentClass: "", currentChapter: 0, currentPage: 0,
+      answers: {}, wordBank: [], reportSections: {}, completedChapters: []
+    };
+  }
+  function loadState() {
+    try { var r = localStorage.getItem(STORAGE_KEY); if (r) return Object.assign(defaultState(), JSON.parse(r)); } catch(e) {}
+    return defaultState();
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  /* ---------- DOM helpers ---------- */
+  var $ = function(s, c) { return (c || document).querySelector(s); };
+  var $$ = function(s, c) { return Array.from((c || document).querySelectorAll(s)); };
+  function esc(s) { if (!s) return ""; return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2500);
+  }
+
+  /* ---------- Screen routing ---------- */
+  function show(name) {
+    $$(".screen").forEach(function(s){ s.classList.remove("active"); });
+    var el = $("#screen-" + name); if (el) el.classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  /* ========== START ========== */
+  function initStart() {
+    var nameIn = $("#student-name"), classIn = $("#student-class"), btn = $("#btn-start");
+    if (state.studentName) nameIn.value = state.studentName;
+    if (state.studentClass) classIn.value = state.studentClass;
+
+    function checkReady() { btn.disabled = !(nameIn.value.trim() && classIn.value.trim()); }
+    nameIn.addEventListener("input", checkReady);
+    classIn.addEventListener("input", checkReady);
+    checkReady();
+
+    btn.addEventListener("click", function() {
+      state.studentName = nameIn.value.trim();
+      state.studentClass = classIn.value.trim();
+      saveState();
+      showChapters();
+    });
+
+    $("#btn-goto-teacher").addEventListener("click", function() { showTeacher(); });
+  }
+
+  /* ========== CHAPTERS ========== */
+  function showChapters() {
+    show("chapters");
+    $("#student-display-name").textContent = state.studentName;
+
+    // Overall progress
+    var total = QUESTIONS.length;
+    var answered = Object.keys(state.answers).length;
+    $("#overall-progress").textContent = Math.round((answered / total) * 100) + "%";
+
+    var grid = $("#chapters-grid");
+    grid.innerHTML = "";
+
+    CHAPTERS.forEach(function(ch) {
+      var chQs = QUESTIONS.filter(function(q){ return q.chapter === ch.id; });
+      var chAnswered = chQs.filter(function(q){ return state.answers[q.id]; }).length;
+      var done = state.completedChapters.indexOf(ch.id) !== -1;
+
+      var card = document.createElement("div");
+      card.className = "chapter-card" + (done ? " done" : "");
+      card.innerHTML =
+        '<div class="ch-num">Chapter ' + ch.id + '</div>' +
+        '<div class="ch-title">' + esc(ch.title) + '</div>' +
+        '<div class="ch-progress">' + chAnswered + '/' + chQs.length + ' questions answered</div>' +
+        (done ? '<div class="ch-badge">&#10003;</div>' : '');
+      card.addEventListener("click", function() { openReader(ch.id); });
+      grid.appendChild(card);
+    });
+
+    $("#btn-open-report").addEventListener("click", function() { showReport(); });
+    $("#btn-open-teacher").addEventListener("click", function() { showTeacher(); });
+  }
+
+  /* ========== READER ========== */
+  function openReader(chId) {
+    state.currentChapter = chId;
+    state.currentPage = 0;
+    saveState();
+    show("reader");
+    renderPage();
+  }
+
+  function renderPage() {
+    var ch = CHAPTERS.find(function(c){ return c.id === state.currentChapter; });
+    if (!ch) return;
+
+    $("#reader-chapter-title").textContent = "Ch. " + ch.id + ": " + ch.title;
+    var text = ch.pages[state.currentPage] || "";
+    var container = $("#page-text");
+    container.innerHTML = "";
+
+    text.split("\n\n").forEach(function(para) {
+      var p = document.createElement("p");
+      para.split(/(\s+)/).forEach(function(tok) {
+        if (/^\s+$/.test(tok)) { p.appendChild(document.createTextNode(tok)); return; }
+        var span = document.createElement("span");
+        span.className = "word";
+        span.textContent = tok;
+        span.addEventListener("click", function(e) { showTranslation(tok); });
+        p.appendChild(span);
+      });
+      container.appendChild(p);
+    });
+
+    $("#page-indicator").textContent = "Page " + (state.currentPage + 1) + " of " + ch.pages.length;
+    $("#btn-prev-page").disabled = (state.currentPage === 0);
+    var last = (state.currentPage === ch.pages.length - 1);
+    $("#btn-next-page").textContent = last ? "Go to Questions →" : "Next →";
+  }
+
+  function initReader() {
+    $("#btn-prev-page").addEventListener("click", function() {
+      if (state.currentPage > 0) { stopTTS(); state.currentPage--; saveState(); renderPage(); }
+    });
+    $("#btn-next-page").addEventListener("click", function() {
+      var ch = CHAPTERS.find(function(c){ return c.id === state.currentChapter; });
+      if (!ch) return;
+      stopTTS();
+      if (state.currentPage < ch.pages.length - 1) {
+        state.currentPage++; saveState(); renderPage();
+      } else {
+        openQuiz(state.currentChapter);
+      }
+    });
+    $("#btn-tts").addEventListener("click", toggleTTS);
+    $("#btn-reader-back").addEventListener("click", function() { stopTTS(); showChapters(); });
+    $("#translate-close").addEventListener("click", function() { $("#translate-popup").classList.remove("visible"); });
+    $("#btn-speak-word").addEventListener("click", function() {
+      var word = $("#translate-word").textContent;
+      if (word) speakWord(word);
+    });
+    $("#btn-add-wordbank").addEventListener("click", function() {
+      var word = $("#translate-word").textContent;
+      var he = $("#translate-hebrew").textContent;
+      var ph = $("#translate-phonetic").textContent;
+      if (word && !state.wordBank.find(function(w){ return w.word === word; })) {
+        state.wordBank.push({ word: word, he: he, phonetic: ph });
+        saveState();
+        toast("Added \"" + word + "\" to Word Bank!");
+      }
+      $("#translate-popup").classList.remove("visible");
+    });
+  }
+
+  /* ---------- Translation (every word) ---------- */
+  function speakWord(word) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-GB"; u.rate = 0.85;
+    var voices = window.speechSynthesis.getVoices();
+    var brit = voices.find(function(v){ return /en.GB/i.test(v.lang); });
+    if (brit) u.voice = brit;
+    window.speechSynthesis.speak(u);
+  }
+
+  function showTranslation(raw) {
+    var clean = raw.replace(/[^a-zA-Z'\-]/g, "").toLowerCase();
+    if (!clean) return;
+    var popup = $("#translate-popup");
+    var entry = DICTIONARY[clean];
+
+    if (entry) {
+      $("#translate-word").textContent = clean;
+      $("#translate-hebrew").textContent = entry.he;
+      $("#translate-phonetic").textContent = entry.phonetic || "";
+      popup.classList.add("visible");
+    } else {
+      /* Show immediately with loading state */
+      $("#translate-word").textContent = clean;
+      $("#translate-hebrew").textContent = "...";
+      $("#translate-phonetic").textContent = "";
+      popup.classList.add("visible");
+
+      /* Fetch translation from MyMemory (free, no key) */
+      fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=en|he")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data && data.responseData && data.responseData.translatedText) {
+            var he = data.responseData.translatedText;
+            $("#translate-hebrew").textContent = he;
+            /* Cache locally for this session */
+            DICTIONARY[clean] = { he: he, phonetic: "" };
+          } else {
+            $("#translate-hebrew").textContent = "(translation unavailable)";
+          }
+        })
+        .catch(function() {
+          $("#translate-hebrew").textContent = "(offline)";
+        });
+    }
+  }
+
+  /* ---------- TTS ---------- */
+  var ttsActive = false;
+  function toggleTTS() {
+    if (ttsActive || window.speechSynthesis.speaking) { stopTTS(); return; }
+    var ch = CHAPTERS.find(function(c){ return c.id === state.currentChapter; });
+    if (!ch) return;
+    var text = ch.pages[state.currentPage] || "";
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = 0.9;
+    var voices = window.speechSynthesis.getVoices();
+    var brit = voices.find(function(v){ return /en.GB/i.test(v.lang); });
+    if (brit) u.voice = brit;
+    ttsActive = true;
+    var btn = $("#btn-tts");
+    btn.style.color = "var(--golden)";
+    u.onend = function() { ttsActive = false; btn.style.color = ""; };
+    u.onerror = function() { ttsActive = false; btn.style.color = ""; };
+    window.speechSynthesis.speak(u);
+  }
+  function stopTTS() {
+    window.speechSynthesis.cancel();
+    ttsActive = false;
+    var btn = $("#btn-tts"); if (btn) btn.style.color = "";
+  }
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+  }
+
+  /* ========== QUIZ ========== */
+  function openQuiz(chId) {
+    state.currentChapter = chId;
+    saveState();
+    show("quiz");
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    var chQs = QUESTIONS.filter(function(q){ return q.chapter === state.currentChapter; });
+    var ch = CHAPTERS.find(function(c){ return c.id === state.currentChapter; });
+    $("#quiz-chapter-title").textContent = "Chapter " + (ch ? ch.id : "") + " Questions";
+
+    var answeredCount = chQs.filter(function(q){ return state.answers[q.id]; }).length;
+    $("#quiz-progress").textContent = answeredCount + "/" + chQs.length;
+
+    var body = $("#quiz-body");
+    body.innerHTML = "";
+
+    chQs.forEach(function(q, idx) {
+      var existing = state.answers[q.id];
+      var locked = existing && existing.locked;
+      var card = document.createElement("div");
+      card.className = "quiz-card";
+
+      var typeClass = q.level.toLowerCase();
+      var html = '<span class="q-type ' + typeClass + '">' + q.level + '</span>';
+      html += '<div class="q-text"><strong>Q' + (idx+1) + '.</strong> ' + esc(q.text) + '</div>';
+
+      if (q.type === "mcq") {
+        html += '<div class="q-options">';
+        q.options.forEach(function(opt, oi) {
+          var sel = existing && existing.value === oi;
+          var cls = "q-option";
+          if (locked && sel) cls += (oi === q.correct ? " correct" : " incorrect");
+          else if (locked && oi === q.correct) cls += " correct";
+          else if (sel) cls += " selected";
+          var letter = String.fromCharCode(65 + oi);
+          html += '<div class="' + cls + '" data-qid="' + q.id + '" data-oi="' + oi + '">';
+          html += '<span class="q-option-letter">' + letter + '</span> ' + esc(opt);
+          html += '</div>';
+        });
+        html += '</div>';
+      } else {
+        var val = existing ? existing.value : "";
+        html += '<textarea class="q-open-answer" data-qid="' + q.id + '" placeholder="Write your answer here..." rows="4"' + (locked ? ' disabled' : '') + '>' + esc(val) + '</textarea>';
+        if (q.guidance) html += '<div class="q-guidance">Hint: ' + esc(q.guidance) + '</div>';
+      }
+
+      card.innerHTML = html;
+      body.appendChild(card);
+    });
+
+    // Bind MCQ clicks
+    $$(".q-option", body).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var qid = el.getAttribute("data-qid");
+        if (state.answers[qid] && state.answers[qid].locked) return;
+        var oi = parseInt(el.getAttribute("data-oi"), 10);
+        state.answers[qid] = { value: oi, locked: false };
+        saveState();
+        renderQuiz();
+      });
+    });
+
+    // Bind open answers
+    $$(".q-open-answer", body).forEach(function(el) {
+      el.addEventListener("input", function() {
+        var qid = el.getAttribute("data-qid");
+        state.answers[qid] = { value: el.value, locked: false };
+        saveState();
+        // Update progress badge
+        var cnt = chQs.filter(function(q){ return state.answers[q.id]; }).length;
+        $("#quiz-progress").textContent = cnt + "/" + chQs.length;
+      });
+    });
+  }
+
+  function initQuiz() {
+    $("#btn-submit-quiz").addEventListener("click", function() {
+      var chQs = QUESTIONS.filter(function(q){ return q.chapter === state.currentChapter; });
+      var unanswered = chQs.filter(function(q){ return !state.answers[q.id]; });
+      if (unanswered.length > 0) {
+        toast("Please answer all " + chQs.length + " questions before submitting.");
+        return;
+      }
+      chQs.forEach(function(q) { if (state.answers[q.id]) state.answers[q.id].locked = true; });
+      if (state.completedChapters.indexOf(state.currentChapter) === -1) {
+        state.completedChapters.push(state.currentChapter);
+      }
+      saveState();
+      renderQuiz();
+
+      var mcqs = chQs.filter(function(q){ return q.type === "mcq"; });
+      var correct = mcqs.filter(function(q){ return state.answers[q.id] && state.answers[q.id].value === q.correct; }).length;
+      toast("Chapter complete! " + correct + "/" + mcqs.length + " MCQ correct.");
+    });
+    $("#btn-quiz-back").addEventListener("click", function() { showChapters(); });
+  }
+
+  /* ========== REPORT ========== */
+  function showReport() {
+    show("report");
+    var secs = ["setting","characters","plot","themes","dilemma","message","reflection"];
+    secs.forEach(function(s) {
+      var ta = $("#report-" + s);
+      if (ta && state.reportSections[s]) ta.value = state.reportSections[s];
+    });
+
+    // Word bank
+    var wb = $("#wordbank-display");
+    if (state.wordBank.length === 0) {
+      wb.innerHTML = '<em style="font-size:0.85rem;color:var(--ink-light)">No words saved yet. Click words while reading to add them.</em>';
+    } else {
+      wb.innerHTML = state.wordBank.map(function(w) {
+        return '<span class="wordbank-chip"><strong>' + esc(w.word) + '</strong> <span class="wb-he">' + esc(w.he) + '</span></span>';
+      }).join("");
+    }
+  }
+
+  function initReport() {
+    var secs = ["setting","characters","plot","themes","dilemma","message","reflection"];
+    secs.forEach(function(s) {
+      var ta = $("#report-" + s);
+      if (ta) ta.addEventListener("input", function() { state.reportSections[s] = ta.value; saveState(); });
+    });
+    $("#btn-export-report").addEventListener("click", exportReport);
+    $("#btn-report-back").addEventListener("click", function() { showChapters(); });
+    $("#btn-report-back2").addEventListener("click", function() { showChapters(); });
+  }
+
+  function exportReport() {
+    var labels = { setting:"Setting", characters:"Main Characters", plot:"Plot Summary",
+      themes:"Themes and Motives", dilemma:"Central Dilemma", message:"Author's Message", reflection:"Personal Reflection" };
+    var t = "BOOK REPORT: Charlie and the Chocolate Factory\nBy Roald Dahl\n\n";
+    t += "Student: " + state.studentName + "\nClass: " + state.studentClass + "\nDate: " + new Date().toLocaleDateString() + "\n";
+    t += "=".repeat(50) + "\n\n";
+
+    Object.keys(labels).forEach(function(k) {
+      t += labels[k].toUpperCase() + "\n" + "-".repeat(30) + "\n";
+      t += (state.reportSections[k] || "(not completed)") + "\n\n";
+    });
+
+    t += "\nQUIZ ANSWERS SUMMARY\n" + "=".repeat(50) + "\n\n";
+    QUESTIONS.forEach(function(q) {
+      var ans = state.answers[q.id];
+      var num = q.id.replace("q","");
+      t += "Q" + num + " [" + q.level + "] " + q.text + "\n";
+      if (!ans) t += "Answer: (not answered)\n\n";
+      else if (q.type === "mcq") t += "Answer: " + q.options[ans.value] + (ans.value === q.correct ? " (Correct)" : " (Incorrect)") + "\n\n";
+      else t += "Answer: " + ans.value + "\n\n";
+    });
+
+    if (state.wordBank.length) {
+      t += "\nWORD BANK\n" + "=".repeat(50) + "\n";
+      state.wordBank.forEach(function(w){ t += w.word + " — " + w.he + " (" + w.phonetic + ")\n"; });
+    }
+
+    var blob = new Blob([t], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "book-report-" + state.studentName.replace(/\s+/g,"-") + ".txt";
+    a.click(); URL.revokeObjectURL(a.href);
+    toast("Report exported!");
+  }
+
+  /* ========== TEACHER ========== */
+  function showTeacher() {
+    show("teacher");
+    $("#teacher-login-form").classList.remove("hidden");
+    $("#teacher-dashboard").classList.add("hidden");
+  }
+
+  function initTeacher() {
+    $("#btn-teacher-auth").addEventListener("click", function() {
+      if ($("#teacher-key").value.trim() === TEACHER_KEY) {
+        $("#teacher-login-form").classList.add("hidden");
+        $("#teacher-dashboard").classList.remove("hidden");
+        renderTeacherDashboard();
+      } else {
+        toast("Incorrect access key.");
+      }
+    });
+    $("#btn-teacher-back").addEventListener("click", function() {
+      if (state.studentName) showChapters(); else show("start");
+    });
+  }
+
+  function renderTeacherDashboard() {
+    // In localStorage mode, only the current student is available
+    var students = state.studentName ? [state] : [];
+    var totalQ = QUESTIONS.length;
+    var mcqs = QUESTIONS.filter(function(q){ return q.type === "mcq"; });
+
+    var statsHtml = '';
+    var studentCount = students.length;
+    var avgScore = 0, avgProgress = 0, doneCount = 0;
+
+    students.forEach(function(s) {
+      var correct = mcqs.filter(function(q){ return s.answers[q.id] && s.answers[q.id].value === q.correct; }).length;
+      s._score = mcqs.length ? Math.round(correct / mcqs.length * 100) : 0;
+      s._answered = Object.keys(s.answers).length;
+      s._chDone = s.completedChapters ? s.completedChapters.length : 0;
+      avgScore += s._score;
+      avgProgress += s._answered;
+      if (s._chDone === CHAPTERS.length) doneCount++;
+    });
+    if (students.length) { avgScore = Math.round(avgScore / students.length); avgProgress = Math.round(avgProgress / students.length); }
+
+    var stats = [
+      { num: studentCount, label: "Students" },
+      { num: avgScore + "%", label: "Avg MCQ Score" },
+      { num: avgProgress + "/" + totalQ, label: "Avg Progress" },
+      { num: doneCount, label: "Completed All" }
+    ];
+    statsHtml = stats.map(function(s) {
+      return '<div class="stat-card"><div class="stat-num">' + s.num + '</div><div class="stat-label">' + s.label + '</div></div>';
+    }).join("");
+    $("#stats-row").innerHTML = statsHtml;
+
+    var list = $("#student-list");
+    if (!students.length) { list.innerHTML = "<p>No student data found.</p>"; return; }
+
+    list.innerHTML = students.map(function(s) {
+      var pct = Math.round(s._answered / totalQ * 100);
+      return '<div class="student-row">' +
+        '<div class="s-name">' + esc(s.studentName) + '</div>' +
+        '<div class="s-class">' + esc(s.studentClass) + '</div>' +
+        '<div class="s-progress"><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>' +
+        '<div class="s-score">' + s._score + '%</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  /* ========== INIT ========== */
+  function init() {
+    initStart();
+    initReader();
+    initQuiz();
+    initReport();
+    initTeacher();
+    if (state.studentName && state.studentClass) showChapters();
+    else show("start");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
