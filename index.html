@@ -321,6 +321,92 @@ textarea { resize: vertical; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--meadow), var(--golden)); border-radius: 4px; transition: width 0.4s ease; }
 .student-row .s-score { font-family: var(--font-ui); font-weight: 600; color: var(--meadow); }
 
+/* ========== TEACHER ENHANCED ========== */
+.api-setup {
+  background: white; border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 2px 6px var(--page-shadow); margin-bottom: 20px;
+}
+.api-setup h4 { font-family: var(--font-ui); margin: 0 0 8px; color: var(--desk-green); }
+.api-setup .api-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.api-setup input[type="text"] {
+  flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-sm); font-family: var(--font-ui); font-size: 0.85rem;
+}
+.api-status {
+  font-family: var(--font-ui); font-size: 0.8rem; margin-top: 8px;
+  padding: 6px 10px; border-radius: var(--radius-sm);
+}
+.api-status.ok { background: #e8f5e9; color: #2e7d32; }
+.api-status.err { background: #fce4ec; color: #c62828; }
+.api-status.pending { background: #fff8e1; color: #f57f17; }
+.teacher-tabs {
+  display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.teacher-tabs .tab {
+  padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;
+  font-family: var(--font-ui); font-size: 0.85rem; border: 1px solid var(--cream-dark);
+  background: white; color: var(--ink-light); transition: all 0.2s;
+}
+.teacher-tabs .tab.active {
+  background: var(--desk-green); color: white; border-color: var(--desk-green);
+}
+.student-detail {
+  background: white; border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 2px 6px var(--page-shadow); margin-top: 12px;
+  animation: fadeInUp 0.3s ease;
+}
+.student-detail h4 { font-family: var(--font-ui); color: var(--desk-green); margin: 0 0 12px; }
+.detail-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px; margin-bottom: 16px;
+}
+.detail-cell {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 10px;
+}
+.detail-cell .dc-label {
+  font-family: var(--font-ui); font-size: 0.7rem; text-transform: uppercase;
+  color: var(--ink-light); letter-spacing: 0.5px;
+}
+.detail-cell .dc-val { font-family: var(--font-ui); font-weight: 600; margin-top: 2px; }
+.answer-table {
+  width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 0.85rem;
+}
+.answer-table th {
+  background: var(--desk-green); color: white; padding: 8px 10px; text-align: left;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.answer-table td { padding: 8px 10px; border-bottom: 1px solid var(--cream-dark); }
+.answer-table tr:nth-child(even) { background: var(--cream); }
+.badge-correct { background: #c8e6c9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+.badge-wrong { background: #ffcdd2; color: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+.badge-open { background: #fff9c4; color: #f57f17; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+.badge-lots { background: #e3f2fd; color: #1565c0; padding: 2px 6px; border-radius: 10px; font-size: 0.7rem; }
+.badge-hots { background: #f3e5f5; color: #7b1fa2; padding: 2px 6px; border-radius: 10px; font-size: 0.7rem; }
+.qa-card {
+  background: white; border-radius: var(--radius); padding: 16px;
+  box-shadow: 0 2px 6px var(--page-shadow); margin-bottom: 12px;
+}
+.qa-card h5 { font-family: var(--font-ui); margin: 0 0 8px; }
+.qa-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.qa-bar { flex: 1; height: 20px; background: var(--cream-dark); border-radius: 10px; overflow: hidden; }
+.qa-bar-fill { height: 100%; border-radius: 10px; transition: width 0.4s ease; }
+.qa-bar-fill.correct { background: var(--meadow); }
+.qa-bar-fill.wrong { background: var(--wonka-crimson); }
+.qa-pct { font-family: var(--font-ui); font-size: 0.8rem; min-width: 40px; text-align: right; }
+.refresh-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.refresh-row .last-fetch { font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-light); }
+.student-row.clickable { cursor: pointer; transition: box-shadow 0.2s; }
+.student-row.clickable:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.sync-indicator {
+  font-family: var(--font-ui); font-size: 0.75rem; padding: 4px 10px;
+  border-radius: 10px; display: inline-flex; align-items: center; gap: 4px;
+}
+.sync-indicator.synced { background: #e8f5e9; color: #2e7d32; }
+.sync-indicator.offline { background: #fff8e1; color: #f57f17; }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+.teacher-body { overflow-x: auto; }
+.answer-table-wrap { overflow-x: auto; margin-top: 12px; }
+
 /* ========== TOAST ========== */
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
@@ -447,6 +533,7 @@ textarea { resize: vertical; }
     <div class="report-section"><h3>Word Bank</h3><div id="wordbank-display" class="wordbank-grid"></div></div>
     <div class="report-actions">
       <button id="btn-export-report" class="btn btn-golden">Export Report</button>
+      <button id="btn-sync-report" class="btn btn-outline">Sync to Sheets</button>
       <button id="btn-report-back2" class="btn btn-outline">Back to Chapters</button>
     </div>
   </div>
@@ -467,9 +554,35 @@ textarea { resize: vertical; }
       <button id="btn-teacher-auth" class="btn btn-golden">Login</button>
     </div>
     <div id="teacher-dashboard" class="hidden">
+      <div id="api-setup" class="api-setup">
+        <h4>Google Sheets Connection</h4>
+        <div class="api-row">
+          <input type="text" id="api-url-input" placeholder="Paste your Google Apps Script Web App URL here">
+          <button id="btn-save-api" class="btn btn-golden btn-sm">Save</button>
+          <button id="btn-test-api" class="btn btn-outline btn-sm">Test</button>
+        </div>
+        <div id="api-status" class="api-status pending" style="display:none;"></div>
+      </div>
+      <div class="refresh-row">
+        <div class="teacher-tabs" id="teacher-tabs">
+          <div class="tab active" data-tab="students">Students</div>
+          <div class="tab" data-tab="questions">Question Analysis</div>
+        </div>
+        <div>
+          <span id="last-fetch" class="last-fetch"></span>
+          <button id="btn-refresh" class="btn btn-outline btn-sm">Refresh</button>
+        </div>
+      </div>
       <div class="stats-row" id="stats-row"></div>
-      <h3 style="font-family:var(--font-ui);margin-bottom:12px;">Student Progress</h3>
-      <div class="student-list" id="student-list"></div>
+      <div id="tab-students">
+        <h3 style="font-family:var(--font-ui);margin-bottom:12px;">Student Progress</h3>
+        <div class="student-list" id="student-list"></div>
+        <div id="student-detail-panel"></div>
+      </div>
+      <div id="tab-questions" class="hidden">
+        <h3 style="font-family:var(--font-ui);margin-bottom:12px;">Question Analysis</h3>
+        <div id="question-analysis"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -507,8 +620,86 @@ const TEACHER_KEY="28061987";
     try { var r = localStorage.getItem(STORAGE_KEY); if (r) return Object.assign(defaultState(), JSON.parse(r)); } catch(e) {}
     return defaultState();
   }
-  function saveState() {
+  function saveState(doSync) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    if (doSync !== false) syncToSheet();
+  }
+
+  /* ---------- Google Sheets Sync ---------- */
+  var API_URL_KEY = "charlie-api-url";
+  function getApiUrl() { return localStorage.getItem(API_URL_KEY) || ""; }
+  function setApiUrl(url) { localStorage.setItem(API_URL_KEY, url); }
+
+  function buildSyncPayload() {
+    var mcqs = QUESTIONS.filter(function(q){ return q.type === "mcq"; });
+    var mcqAnswered = mcqs.filter(function(q){ return state.answers[q.id]; });
+    var correct = mcqAnswered.filter(function(q){ return state.answers[q.id].value === q.correct; }).length;
+    var mcqScore = mcqAnswered.length ? Math.round(correct / mcqs.length * 100) : 0;
+
+    var answersArr = [];
+    QUESTIONS.forEach(function(q) {
+      var ans = state.answers[q.id];
+      if (!ans) return;
+      var isCorrect = "";
+      var correctAnswer = "";
+      var studentAnswer = "";
+      if (q.type === "mcq") {
+        studentAnswer = q.options[ans.value] || String(ans.value);
+        correctAnswer = q.options[q.correct];
+        isCorrect = ans.value === q.correct;
+      } else {
+        studentAnswer = ans.value;
+        isCorrect = "";
+      }
+      answersArr.push({
+        questionId: q.id, questionText: q.text, level: q.level,
+        type: q.type, studentAnswer: studentAnswer,
+        correctAnswer: correctAnswer, isCorrect: isCorrect
+      });
+    });
+
+    var payload = {
+      action: "sync",
+      studentName: state.studentName,
+      studentClass: state.studentClass,
+      chaptersCompleted: state.completedChapters ? state.completedChapters.length : 0,
+      mcqScore: mcqScore,
+      questionsAnswered: Object.keys(state.answers).length,
+      totalQuestions: QUESTIONS.length,
+      answers: answersArr
+    };
+
+    // Include report if any section has content
+    var hasReport = Object.keys(state.reportSections).some(function(k){ return state.reportSections[k]; });
+    if (hasReport) {
+      payload.report = state.reportSections;
+      payload.wordBank = state.wordBank || [];
+    }
+
+    return payload;
+  }
+
+  function syncToSheet() {
+    var url = getApiUrl();
+    if (!url || !state.studentName) return;
+    var payload = buildSyncPayload();
+    try {
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        mode: "no-cors"
+      });
+    } catch(e) { /* silent fail - sync is best-effort */ }
+  }
+
+  function fetchStudentsFromSheet(callback) {
+    var url = getApiUrl();
+    if (!url) { callback({ students: [], answers: [], reports: [] }); return; }
+    fetch(url + "?action=students")
+      .then(function(r) { return r.json(); })
+      .then(function(data) { callback(data); })
+      .catch(function() { callback(null); });
   }
 
   /* ---------- DOM helpers ---------- */
@@ -857,6 +1048,10 @@ const TEACHER_KEY="28061987";
       if (ta) ta.addEventListener("input", function() { state.reportSections[s] = ta.value; saveState(); });
     });
     $("#btn-export-report").addEventListener("click", exportReport);
+    $("#btn-sync-report").addEventListener("click", function() {
+      syncToSheet();
+      toast("Report synced to Google Sheets!");
+    });
     $("#btn-report-back").addEventListener("click", function() { showChapters(); });
     $("#btn-report-back2").addEventListener("click", function() { showChapters(); });
   }
@@ -897,6 +1092,8 @@ const TEACHER_KEY="28061987";
   }
 
   /* ========== TEACHER ========== */
+  var teacherData = null; // cached fetch result
+
   function showTeacher() {
     show("teacher");
     $("#teacher-login-form").classList.remove("hidden");
@@ -904,40 +1101,119 @@ const TEACHER_KEY="28061987";
   }
 
   function initTeacher() {
+    // API URL setup
+    var urlInput = $("#api-url-input");
+    urlInput.value = getApiUrl();
+    var statusEl = $("#api-status");
+
+    $("#btn-save-api").addEventListener("click", function() {
+      var url = urlInput.value.trim();
+      if (!url) { statusEl.style.display = "block"; statusEl.className = "api-status err"; statusEl.textContent = "Please enter a URL."; return; }
+      setApiUrl(url);
+      statusEl.style.display = "block"; statusEl.className = "api-status ok"; statusEl.textContent = "URL saved. Students will now sync data to your Google Sheet.";
+    });
+
+    $("#btn-test-api").addEventListener("click", function() {
+      var url = getApiUrl();
+      if (!url) { statusEl.style.display = "block"; statusEl.className = "api-status err"; statusEl.textContent = "Save a URL first."; return; }
+      statusEl.style.display = "block"; statusEl.className = "api-status pending"; statusEl.textContent = "Testing connection...";
+      fetch(url + "?action=students")
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          statusEl.className = "api-status ok";
+          statusEl.textContent = "Connected! Found " + (d.students ? d.students.length : 0) + " student(s) in the sheet.";
+        })
+        .catch(function(e) {
+          statusEl.className = "api-status err";
+          statusEl.textContent = "Connection failed. Check the URL and that the Apps Script is deployed as a web app with 'Anyone' access.";
+        });
+    });
+
+    // Auth
     $("#btn-teacher-auth").addEventListener("click", function() {
       if ($("#teacher-key").value.trim() === TEACHER_KEY) {
         $("#teacher-login-form").classList.add("hidden");
         $("#teacher-dashboard").classList.remove("hidden");
-        renderTeacherDashboard();
+        loadTeacherDashboard();
       } else {
         toast("Incorrect access key.");
       }
     });
+
+    // Tabs
+    $$("#teacher-tabs .tab").forEach(function(tab) {
+      tab.addEventListener("click", function() {
+        $$("#teacher-tabs .tab").forEach(function(t){ t.classList.remove("active"); });
+        tab.classList.add("active");
+        var target = tab.getAttribute("data-tab");
+        $("#tab-students").classList.toggle("hidden", target !== "students");
+        $("#tab-questions").classList.toggle("hidden", target !== "questions");
+      });
+    });
+
+    // Refresh
+    $("#btn-refresh").addEventListener("click", function() { loadTeacherDashboard(); });
+
+    // Back
     $("#btn-teacher-back").addEventListener("click", function() {
       if (state.studentName) showChapters(); else show("start");
     });
   }
 
-  function renderTeacherDashboard() {
-    // In localStorage mode, only the current student is available
-    var students = state.studentName ? [state] : [];
-    var totalQ = QUESTIONS.length;
-    var mcqs = QUESTIONS.filter(function(q){ return q.type === "mcq"; });
+  function loadTeacherDashboard() {
+    var url = getApiUrl();
+    if (!url) {
+      // No API - show local data only
+      teacherData = { students: [], answers: [], reports: [] };
+      if (state.studentName) {
+        var localPayload = buildSyncPayload();
+        teacherData.students.push({
+          name: state.studentName, class: state.studentClass,
+          lastActive: "Now (local)", chaptersCompleted: localPayload.chaptersCompleted,
+          mcqScore: localPayload.mcqScore, questionsAnswered: localPayload.questionsAnswered,
+          totalQuestions: localPayload.totalQuestions
+        });
+        localPayload.answers.forEach(function(a) {
+          a.studentName = state.studentName; a.class = state.studentClass;
+          teacherData.answers.push(a);
+        });
+      }
+      renderTeacherDashboard();
+      $("#last-fetch").textContent = "Local data only (no API connected)";
+      return;
+    }
 
-    var statsHtml = '';
+    $("#last-fetch").textContent = "Loading...";
+    fetchStudentsFromSheet(function(data) {
+      if (!data) {
+        toast("Failed to fetch data from Google Sheets.");
+        $("#last-fetch").textContent = "Fetch failed";
+        return;
+      }
+      teacherData = data;
+      renderTeacherDashboard();
+      renderQuestionAnalysis();
+      $("#last-fetch").textContent = "Updated: " + new Date().toLocaleTimeString("he-IL");
+    });
+  }
+
+  function renderTeacherDashboard() {
+    if (!teacherData) return;
+    var students = teacherData.students || [];
+    var totalQ = QUESTIONS.length;
+
     var studentCount = students.length;
     var avgScore = 0, avgProgress = 0, doneCount = 0;
 
     students.forEach(function(s) {
-      var correct = mcqs.filter(function(q){ return s.answers[q.id] && s.answers[q.id].value === q.correct; }).length;
-      s._score = mcqs.length ? Math.round(correct / mcqs.length * 100) : 0;
-      s._answered = Object.keys(s.answers).length;
-      s._chDone = s.completedChapters ? s.completedChapters.length : 0;
-      avgScore += s._score;
-      avgProgress += s._answered;
-      if (s._chDone === CHAPTERS.length) doneCount++;
+      avgScore += (Number(s.mcqScore) || 0);
+      avgProgress += (Number(s.questionsAnswered) || 0);
+      if (Number(s.chaptersCompleted) >= CHAPTERS.length) doneCount++;
     });
-    if (students.length) { avgScore = Math.round(avgScore / students.length); avgProgress = Math.round(avgProgress / students.length); }
+    if (students.length) {
+      avgScore = Math.round(avgScore / students.length);
+      avgProgress = Math.round(avgProgress / students.length);
+    }
 
     var stats = [
       { num: studentCount, label: "Students" },
@@ -945,23 +1221,130 @@ const TEACHER_KEY="28061987";
       { num: avgProgress + "/" + totalQ, label: "Avg Progress" },
       { num: doneCount, label: "Completed All" }
     ];
-    statsHtml = stats.map(function(s) {
+    $("#stats-row").innerHTML = stats.map(function(s) {
       return '<div class="stat-card"><div class="stat-num">' + s.num + '</div><div class="stat-label">' + s.label + '</div></div>';
     }).join("");
-    $("#stats-row").innerHTML = statsHtml;
 
     var list = $("#student-list");
-    if (!students.length) { list.innerHTML = "<p>No student data found.</p>"; return; }
+    if (!students.length) {
+      list.innerHTML = "<p style='font-family:var(--font-ui);color:var(--ink-light);'>No student data found. Students need to open the app and answer questions for data to appear here.</p>";
+      return;
+    }
 
-    list.innerHTML = students.map(function(s) {
-      var pct = Math.round(s._answered / totalQ * 100);
-      return '<div class="student-row">' +
-        '<div class="s-name">' + esc(s.studentName) + '</div>' +
-        '<div class="s-class">' + esc(s.studentClass) + '</div>' +
+    list.innerHTML = students.map(function(s, i) {
+      var answered = Number(s.questionsAnswered) || 0;
+      var pct = Math.round(answered / totalQ * 100);
+      var score = Number(s.mcqScore) || 0;
+      return '<div class="student-row clickable" data-idx="' + i + '">' +
+        '<div class="s-name">' + esc(s.name) + '</div>' +
+        '<div class="s-class">' + esc(s.class || "") + '</div>' +
         '<div class="s-progress"><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>' +
-        '<div class="s-score">' + s._score + '%</div>' +
+        '<div class="s-score">' + score + '%</div>' +
         '</div>';
     }).join("");
+
+    // Click to expand
+    $$("#student-list .student-row").forEach(function(row) {
+      row.addEventListener("click", function() {
+        var idx = parseInt(row.getAttribute("data-idx"));
+        showStudentDetail(students[idx]);
+      });
+    });
+  }
+
+  function showStudentDetail(student) {
+    var panel = $("#student-detail-panel");
+    var answers = (teacherData.answers || []).filter(function(a) {
+      return a.studentName === student.name && (a.class || "") === (student.class || "");
+    });
+    var report = (teacherData.reports || []).find(function(r) {
+      return r.studentName === student.name && (r.class || "") === (student.class || "");
+    });
+
+    var html = '<div class="student-detail">';
+    html += '<h4>' + esc(student.name) + ' - ' + esc(student.class || "") + '</h4>';
+    html += '<div class="detail-grid">';
+    html += '<div class="detail-cell"><div class="dc-label">Last Active</div><div class="dc-val">' + esc(student.lastActive || "N/A") + '</div></div>';
+    html += '<div class="detail-cell"><div class="dc-label">Chapters Done</div><div class="dc-val">' + (student.chaptersCompleted || 0) + ' / ' + CHAPTERS.length + '</div></div>';
+    html += '<div class="detail-cell"><div class="dc-label">MCQ Score</div><div class="dc-val">' + (student.mcqScore || 0) + '%</div></div>';
+    html += '<div class="detail-cell"><div class="dc-label">Questions Answered</div><div class="dc-val">' + (student.questionsAnswered || 0) + ' / ' + (student.totalQuestions || QUESTIONS.length) + '</div></div>';
+    html += '</div>';
+
+    // Answers table
+    if (answers.length) {
+      html += '<h4 style="margin-top:16px;">Answers</h4>';
+      html += '<div class="answer-table-wrap"><table class="answer-table"><thead><tr><th>Q</th><th>Level</th><th>Question</th><th>Answer</th><th>Result</th></tr></thead><tbody>';
+      answers.forEach(function(a) {
+        var num = (a.questionId || "").replace("q","");
+        var badge = "";
+        if (a.type === "mcq") {
+          badge = a.isCorrect === "Yes" || a.isCorrect === true ? '<span class="badge-correct">Correct</span>' : '<span class="badge-wrong">Wrong</span>';
+        } else {
+          badge = '<span class="badge-open">Open</span>';
+        }
+        var lvl = (a.level || "").toUpperCase() === "HOTS" ? '<span class="badge-hots">HOTS</span>' : '<span class="badge-lots">LOTS</span>';
+        html += '<tr><td>Q' + esc(num) + '</td><td>' + lvl + '</td><td>' + esc(a.question || a.questionText || "") + '</td><td>' + esc(a.studentAnswer || "") + '</td><td>' + badge + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+
+    // Report
+    if (report) {
+      html += '<h4 style="margin-top:16px;">Book Report</h4>';
+      var fields = ["setting","characters","plot","themes","dilemma","message","reflection"];
+      var labels = {setting:"Setting",characters:"Characters",plot:"Plot",themes:"Themes",dilemma:"Dilemma",message:"Message",reflection:"Reflection"};
+      html += '<div class="detail-grid">';
+      fields.forEach(function(f) {
+        var val = report[f] || "";
+        if (val) html += '<div class="detail-cell"><div class="dc-label">' + labels[f] + '</div><div class="dc-val" style="font-weight:400;font-size:0.85rem;">' + esc(val).substring(0,200) + (val.length > 200 ? '...' : '') + '</div></div>';
+      });
+      html += '</div>';
+      if (report.wordBank) {
+        html += '<div class="detail-cell" style="margin-top:8px;"><div class="dc-label">Word Bank</div><div class="dc-val" style="font-weight:400;font-size:0.85rem;">' + esc(report.wordBank) + '</div></div>';
+      }
+    }
+
+    html += '</div>';
+    panel.innerHTML = html;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderQuestionAnalysis() {
+    if (!teacherData) return;
+    var answers = teacherData.answers || [];
+    var students = teacherData.students || [];
+    var container = $("#question-analysis");
+    if (!answers.length) {
+      container.innerHTML = "<p style='font-family:var(--font-ui);color:var(--ink-light);'>No answer data yet.</p>";
+      return;
+    }
+
+    var html = '';
+    QUESTIONS.forEach(function(q) {
+      var qAnswers = answers.filter(function(a){ return a.questionId === q.id; });
+      if (!qAnswers.length) return;
+      var num = q.id.replace("q","");
+      var lvl = q.level === "HOTS" ? '<span class="badge-hots">HOTS</span>' : '<span class="badge-lots">LOTS</span>';
+
+      html += '<div class="qa-card">';
+      html += '<h5>Q' + num + ' ' + lvl + ' ' + esc(q.text) + '</h5>';
+
+      if (q.type === "mcq") {
+        var correct = qAnswers.filter(function(a){ return a.isCorrect === "Yes" || a.isCorrect === true; }).length;
+        var wrong = qAnswers.length - correct;
+        var pct = Math.round(correct / qAnswers.length * 100);
+        html += '<div class="qa-bar-row"><div class="qa-bar"><div class="qa-bar-fill correct" style="width:' + pct + '%"></div></div><span class="qa-pct" style="color:var(--meadow);">' + correct + '/' + qAnswers.length + '</span></div>';
+        html += '<div style="font-size:0.8rem;color:var(--ink-light);font-family:var(--font-ui);">Correct answer: ' + esc(q.options[q.correct]) + '</div>';
+      } else {
+        html += '<div style="font-size:0.85rem;font-family:var(--font-ui);margin-top:4px;">' + qAnswers.length + ' response(s)</div>';
+        qAnswers.forEach(function(a) {
+          html += '<div style="background:var(--cream);padding:8px 10px;border-radius:6px;margin-top:6px;font-family:var(--font-ui);font-size:0.85rem;"><strong>' + esc(a.studentName) + ':</strong> ' + esc(a.studentAnswer || "").substring(0,300) + '</div>';
+        });
+      }
+      html += '</div>';
+    });
+
+    container.innerHTML = html;
   }
 
   /* ========== INIT ========== */
