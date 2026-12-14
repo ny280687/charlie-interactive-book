@@ -734,6 +734,7 @@ const TEACHER_KEY="Ny280687";
       state.studentName = nameIn.value.trim();
       state.studentClass = classIn.value.trim();
       saveState();
+      syncToSheet(); // sync existing data immediately on login
       showChapters();
     });
 
@@ -1355,8 +1356,12 @@ const TEACHER_KEY="Ny280687";
     initQuiz();
     initReport();
     initTeacher();
-    if (state.studentName && state.studentClass) showChapters();
-    else show("start");
+    if (state.studentName && state.studentClass) {
+      syncToSheet(); // sync any locally-saved data on page load
+      showChapters();
+    } else {
+      show("start");
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
