@@ -627,7 +627,8 @@ const TEACHER_KEY="28061987";
 
   /* ---------- Google Sheets Sync ---------- */
   var API_URL_KEY = "charlie-api-url";
-  function getApiUrl() { return localStorage.getItem(API_URL_KEY) || ""; }
+  var DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz070C7-p_uQWb01MNYP5KS4Dea71wj-4C26SrvGJlzei5sNzUMA7b3AK2d9BFhKI8MOA/exec";
+  function getApiUrl() { return localStorage.getItem(API_URL_KEY) || DEFAULT_API_URL; }
   function setApiUrl(url) { localStorage.setItem(API_URL_KEY, url); }
 
   function buildSyncPayload() {
